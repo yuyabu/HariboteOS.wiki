@@ -10,8 +10,8 @@ PROGRAMMER'S REFERENCE MANUAL
 
 # Preparation
 
- - `Make run`
- - `GDB connect.`
+ - QEMU execute with GDB
+ - GDB connect it
 
 # First State of registers.
 >note:QEMU gdb start with -S option.
@@ -79,6 +79,11 @@ This is CPU's first instruction.
 
 # execute first instruction
 
+```
+(gdb) ni
+```
+
+
 QEMU monitor
 
 ```
@@ -104,4 +109,3 @@ check 0xFFFFE05B
    0xffffe074:	verw   cx
 
 ```
-
