@@ -1,4 +1,4 @@
-Useful Resources
+# Useful Resources
 
 [intel IA 32 document(Japanese)](https://www.intel.co.jp/content/dam/www/public/ijkk/jp/ja/documents/developer/IA32_Arh_Dev_Man_Vol3_i.pdf)
 
@@ -8,11 +8,12 @@ PROGRAMMER'S REFERENCE MANUAL
 
 [Intel 80386 Programmer's Reference Manual](http://www.logix.cz/michal/doc/i386/)
 
-手順
+# Preparation
 
  - `Make run`
  - `GDB connect.`
 
+# First State of registers.
 >note:QEMU gdb start with -S option.
 
 ```
@@ -50,6 +51,11 @@ XMM06=00000000000000000000000000000000 XMM07=00000000000000000000000000000000
 http://www.logix.cz/michal/doc/i386/chp10-02.htm#10-02
 
 
+- EIP= 0x0000FFF0
+- CS = 0x0000FFFF
+- 4bit left shift CS = 0xFFFF0000
+- physical address is 0xFFFF0000 + FFF0H = FFFFFFF0H
+
 check 0xFFFFFFF0H with GDB
 
 ```
@@ -71,4 +77,31 @@ check 0xFFFFFFF0H with GDB
 
 This is CPU's first instruction.
 
+# execute first instruction
+
+QEMU monitor
+
+```
+EIP=0000e05b
+CS =0000ffff
+```
+
+physical address is 0xFFFF0000 + 0xe05b = 0xFFFFe05b
+
+check 0xFFFFE05B
+
+```
+(gdb) x/10bi 0xFFFFe05b
+   0xffffe05b:	cmp    WORD PTR cs:[esi],0xff88
+   0xffffe060:	popa   
+   0xffffe061:	add    BYTE PTR [edi],cl
+   0xffffe063:	test   DWORD PTR [ebx-0x10],edi
+   0xffffe066:	xor    edx,edx
+   0xffffe068:	mov    ss,edx
+   0xffffe06a:	mov    sp,0x7000
+   0xffffe06e:	add    BYTE PTR [eax],al
+   0xffffe070:	mov    dx,0x1baf
+   0xffffe074:	verw   cx
+
+```
 
