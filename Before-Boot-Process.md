@@ -109,3 +109,7 @@ check 0xFFFFE05B
    0xffffe074:	verw   cx
 
 ```
+
+dump instruction 0xffffe05b to 0xffffffff at here
+
+https://github.com/yuyabu/HariboteOS/blob/master/debug/instructions.txt
