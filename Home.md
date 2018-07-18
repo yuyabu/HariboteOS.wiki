@@ -8,3 +8,4 @@ I will investigate it with a qemu-monitor and GDB
 
 content
 
+- [Before Boot Process](https://github.com/yuyabu/HariboteOS/wiki/Before-Boot-Process)
